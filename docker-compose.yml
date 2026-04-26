@@ -9,7 +9,7 @@ services:
     # Настройки внутри базы
     environment:
       - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=iva233124
+      - POSTGRES_PASSWORD=top_secret
       - POSTGRES_DB=postgres
 
     ports:
