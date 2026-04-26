@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+
+  db:
+    image: postgres:latest
+    container_name: quest-db-shared
+
+    # Настройки внутри базы
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=iva233124
+      - POSTGRES_DB=postgres
+
+    ports:
+      - "5433:5432" # порт 5433 на компе ( у меня занят 5432) -> 5432 внутри контейнера
+
+    volumes:
+      - ./init-db:/docker-entrypoint-initdb.d # Скрипты для создания таблиц
+      - postgres_data:/var/lib/postgresql # сами данные
+
+volumes:
+  postgres_data:
