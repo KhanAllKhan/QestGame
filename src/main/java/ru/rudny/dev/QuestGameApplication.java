@@ -1,11 +1,13 @@
 package ru.rudny.dev;
 
 import ru.rudny.dev.model.QuestTemplate;
+import ru.rudny.dev.model.WorldEntity;
+import ru.rudny.dev.repository.QuestTemplateRepository;
+import ru.rudny.dev.repository.WorldEntityRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-import ru.rudny.dev.repository.QuestTemplateRepository;
 
 import java.util.List;
 
@@ -17,22 +19,21 @@ public class QuestGameApplication {
     }
 
     @Bean
-    public CommandLineRunner demo(QuestTemplateRepository repository) {
+    public CommandLineRunner demo(QuestTemplateRepository questRepo,
+                                  WorldEntityRepository worldRepo) {
         return (args) -> {
-            System.out.println("Проверка подключения к Docker Postgres");
+            System.out.println("=== Проверка подключения к PostgreSQL ===");
 
-            try {
-                List<QuestTemplate> quests = repository.findAll();
-                if (quests.isEmpty()) {
-                    System.out.println("Подключено успешно, но в таблице пока нет записей.");
-                } else {
-                    quests.forEach(q -> System.out.println("Нашел квест: " + q.getQuestName()));
-                }
-            } catch (Exception e) {
-                System.err.println("Ошибка при чтении из базы: " + e.getMessage());
-            }
+            List<QuestTemplate> quests = questRepo.findAll();
+            System.out.println("Квестов в базе: " + quests.size());
+            quests.forEach(q -> System.out.println("  Quest: " + q.getId() + " — " + q.getName()));
 
-            System.out.println("Тест завершен");
+            List<WorldEntity> tools = worldRepo.findByEntityType("tool");
+            System.out.println("Инструментов в базе: " + tools.size());
+            tools.forEach(t -> System.out.println("  Tool: " + t.getId()
+                    + " — " + t.getProperties().get("name").asText()));
+
+            System.out.println("=== Тест завершён ===");
         };
     }
 }
